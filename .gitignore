@@ -1,0 +1,44 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Local editor and assistant settings
+/.claude/settings.local.json
+
+# CMS uploads are runtime data; keep only the access-control file
+/uploads/*
+!/uploads/.htaccess
+
+# Dependencies and generated output
+/vendor/
+/node_modules/
+/coverage/
+/.phpunit.cache/
+
+# Local databases, exports, and backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+*.bak
+*.backup
+*.old
+*.orig
+
+# Logs and temporary/editor files
+*.log
+error_log
+*.tmp
+*.swp
+*.swo
+*~
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Redundant archive; individual product images are kept in product-images/
+/product-images.zip

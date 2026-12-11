@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products â€” Tec-Global Ltd</title>
+  <link rel="icon" href="log.png" type="image/png"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Inter',sans-serif;color:#1a1a1a;background:#fff;overflow-x:hidden;}
+    .nav-link{position:relative;padding-bottom:2px;}
+    .nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#334EA2;transition:width .3s ease;}
+    .nav-link:hover::after{width:100%;}
+    .nav-link:hover{color:#334EA2;}
+    .btn-primary{background:#334EA2;color:#fff;border-radius:4px;transition:background .2s;}
+    .btn-primary:hover{background:#202E3F;}
+    .btn-outline-white{border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:4px;transition:background .2s;}
+    .btn-outline-white:hover{background:rgba(255,255,255,.12);}
+    .product-card{border:1px solid #ebebeb;border-radius:8px;overflow:hidden;transition:box-shadow .2s,transform .2s;background:#fff;display:flex;flex-direction:column;min-width:0;height:100%;}
+    .product-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.10);transform:translateY(-3px);}
+    .product-card > div:first-child{height:clamp(9.5rem,18vw,12rem);}
+    .product-card img{max-width:100%;max-height:100%;}
+    .product-card .p-4{display:flex;flex:1;flex-direction:column;}
+    .product-card h4{line-height:1.35;overflow-wrap:anywhere;}
+    .product-card p.text-xs{line-height:1.55;}
+    .product-card a{margin-top:auto;}
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:clamp(.875rem,2vw,1.25rem);}
+    .category-pill{cursor:pointer;border-radius:999px;padding:.55rem 1rem;font-size:.78rem;font-weight:700;letter-spacing:.05em;transition:background .18s,color .18s;min-height:38px;}
+    .category-pill.active{background:#334EA2;color:#fff;}
+    .category-pill:not(.active){background:#f2f2f2;color:#444;}
+    .category-pill:not(.active):hover{background:#e8e8e8;}
+    .category-section{display:none;}
+    .category-section.visible{display:block;}
+    .badge{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:3px;background:#EEF1FA;color:#334EA2;}
+    /* nav */
+    #navbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ebebeb;transition:box-shadow .3s;}
+    /* hero video iOS fix */
+    #hero-section video{-webkit-transform:translateZ(0);transform:translateZ(0);will-change:transform;}
+    /* pills bar sits below sticky nav */
+    #pills-bar{position:sticky;top:80px;z-index:40;}
+    #pills-bar .pill-scroll{scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+    #pills-bar .pill-scroll::-webkit-scrollbar{display:none;}
+    /* modal */
+    #product-modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:1rem;}
+    #product-modal.open{display:flex;}
+    #modal-box{background:#fff;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;position:relative;border-radius:2px;animation:modalIn .22s cubic-bezier(.2,.8,.2,1);}
+    @keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+    #modal-close{position:absolute;top:10px;right:10px;z-index:10;background:#f0f0f0;border:none;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background .2s;}
+    #modal-close:hover{background:#e8e8e8;}
+    @media (max-width: 767px){
+      #navbar span{font-size:.95rem;}
+      #navbar .btn-primary{padding:.55rem .85rem;font-size:.75rem;}
+      #hero-section{min-height:520px!important;}
+      main{padding-left:1rem!important;padding-right:1rem!important;}
+      .category-pill{font-size:.72rem;padding:.5rem .85rem;}
+      .product-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:.85rem;}
+      .product-card > div:first-child{height:9.25rem;}
+      .product-card .p-4{padding:.8rem!important;}
+    }
+    @media (min-width: 1280px){
+      .product-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+      .product-card > div:first-child{height:13rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- â”€â”€ Navbar â”€â”€ -->
+<nav id="navbar">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <a href="index.html">
+      <img src="log.png" alt="Tec-Global Ltd" style="height:62px;width:auto;object-fit:contain;display:block;"/>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="index.html#about"    class="nav-link text-sm font-medium" style="color:#333;">About</a>
+      <a href="index.html#services" class="nav-link text-sm font-medium" style="color:#333;">Services</a>
+      <a href="products.html"       class="nav-link text-sm font-medium" style="color:#334EA2;font-weight:700;">Products</a>
+      <a href="index.html#partners" class="nav-link text-sm font-medium" style="color:#333;">Partners</a>
+      <a href="index.html#contact"  class="nav-link text-sm font-medium" style="color:#333;">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="index.html#contact" class="btn-primary hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold">
+        Get a Quote
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <button id="mob-btn" class="lg:hidden flex flex-col gap-1.5 p-2" aria-label="Open menu" aria-expanded="false">
+        <span class="w-6 h-0.5 bg-gray-800 block transition-all"></span>
+        <span class="w-6 h-0.5 bg-gray-800 block transition-all"></span>
+        <span class="w-6 h-0.5 bg-gray-800 block transition-all"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mob-menu" class="hidden lg:hidden" style="background:#fff;border-bottom:1px solid #e8e8e8;position:sticky;top:80px;z-index:49;">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
+    <a href="index.html#about"    class="py-2.5 text-sm font-medium border-b" style="color:#333;border-color:#f0f0f0;">About</a>
+    <a href="index.html#services" class="py-2.5 text-sm font-medium border-b" style="color:#333;border-color:#f0f0f0;">Services</a>
+    <a href="products.html"       class="py-2.5 text-sm font-medium border-b" style="color:#334EA2;border-color:#f0f0f0;font-weight:700;">Products</a>
+    <a href="index.html#partners" class="py-2.5 text-sm font-medium border-b" style="color:#333;border-color:#f0f0f0;">Partners</a>
+    <a href="index.html#contact"  class="py-2.5 text-sm font-medium" style="color:#333;">Contact</a>
+    <a href="index.html#contact" class="btn-primary mt-3 py-3 text-sm font-semibold text-center">Get a Quote</a>
+  </div>
+</div>
+
+<!-- â”€â”€ Hero (same video as homepage) â”€â”€ -->
+<section id="hero-section" class="relative flex items-start overflow-hidden" style="height:100vh;height:100dvh;min-height:580px;">
+
+  <!-- Background video -->
+  <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover" style="z-index:0;" aria-hidden="true">
+    <source src="Sunrise_over_Kigali_industrial_e%E2%80%A6_202605291612.mp4" type="video/mp4"/>
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-electrical-workers-in-control-room-23693-large.mp4" type="video/mp4"/>
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-electrical-workers-in-power-plant-23493-large.mp4" type="video/mp4"/>
+  </video>
+
+  <!-- Overlays -->
+  <div class="absolute inset-0 pointer-events-none" style="z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0.60) 0%,rgba(0,0,0,0.15) 35%,rgba(0,0,0,0.15) 60%,rgba(0,0,0,0.75) 100%);"></div>
+  <div class="absolute inset-0 pointer-events-none" style="z-index:2;background:linear-gradient(90deg,rgba(0,0,0,0.50) 0%,rgba(0,0,0,0.10) 55%,transparent 100%);"></div>
+
+  <!-- Hero content -->
+  <div class="relative w-full max-w-7xl mx-auto" style="z-index:3;padding:clamp(1rem,4vw,1.5rem);padding-top:clamp(4rem,6vw,5rem);">
+    <p class="font-bold uppercase tracking-widest mb-3" style="font-size:clamp(.6rem,.9vw,.75rem);color:rgba(255,255,255,.72);letter-spacing:.22em;">
+      Product Catalogue &mdash; Tec-Global Ltd
+    </p>
+    <h1 class="font-extrabold text-white mb-4" style="font-size:clamp(1.75rem,5vw,4rem);letter-spacing:-.03em;line-height:1.1;max-width:min(680px,90vw);">
+      Our Complete<br>
+      <span style="color:#9AB0F0;">Product Range</span>
+    </h1>
+    <p style="font-size:clamp(.8rem,1.4vw,1.125rem);color:rgba(255,255,255,.82);line-height:1.65;max-width:min(500px,88vw);margin-bottom:clamp(1.5rem,3vw,2rem);">
+      MV/LV equipment from ABB, Schneider Electric, Siemens, Fluke and more â€” sourced, supplied and installed across Rwanda.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3" style="max-width:min(440px,90vw);">
+      <a href="index.html#contact" class="btn-primary inline-flex items-center justify-center gap-2 font-bold" style="padding:clamp(.7rem,1.5vw,.875rem) clamp(1.25rem,3vw,1.75rem);font-size:clamp(.8rem,1.1vw,.875rem);">
+        Request a Quote
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="index.html" class="btn-outline-white inline-flex items-center justify-center gap-2 font-bold" style="padding:clamp(.7rem,1.5vw,.875rem) clamp(1.25rem,3vw,1.75rem);font-size:clamp(.8rem,1.1vw,.875rem);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Home
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom status bar -->
+  <div class="absolute bottom-0 left-0 right-0" style="z-index:4;background:rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.12);">
+    <div class="max-w-7xl mx-auto flex items-center justify-between" style="padding:0 clamp(1rem,4vw,1.5rem);height:clamp(44px,6vw,56px);">
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 rounded-full flex-shrink-0" style="background:#4ade80;box-shadow:0 0 6px #4ade80;"></div>
+        <span class="font-medium text-white truncate" style="font-size:clamp(.65rem,.9vw,.75rem);opacity:.85;">Tec-Global Ltd &mdash; Operations Active</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-3 md:gap-6 text-white flex-shrink-0" style="font-size:clamp(.6rem,.8vw,.7rem);opacity:.6;">
+        <span>ABB Certified</span>
+        <span class="hidden md:inline">â€¢</span>
+        <span class="hidden md:inline">Schneider Partner</span>
+        <span class="hidden lg:inline">â€¢</span>
+        <span class="hidden lg:inline">Siemens Dealer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- â”€â”€ Category Filter Pills â”€â”€ -->
+<div id="pills-bar" style="background:#fafafa;border-bottom:1px solid #ebebeb;">
+  <div class="pill-scroll max-w-7xl mx-auto px-4 sm:px-6 py-3 flex gap-2 overflow-x-auto">
+    <button class="category-pill active whitespace-nowrap" data-cat="all">All</button>
+    <button class="category-pill whitespace-nowrap" data-cat="low-voltage">Low Voltage</button>
+    <button class="category-pill whitespace-nowrap" data-cat="instruments">Instruments / Meters</button>
+    <button class="category-pill whitespace-nowrap" data-cat="mccb-mcb">MCCB &amp; MCB Circuit Breaker</button>
+    <button class="category-pill whitespace-nowrap" data-cat="soft-starters">Soft Starters</button>
+    <button class="category-pill whitespace-nowrap" data-cat="vsd">Variable Speed Drive</button>
+  </div>
+</div>
+
+<!-- â”€â”€ Products Grid â”€â”€ -->
+<main class="max-w-7xl mx-auto px-6 py-12">
+
+  <!-- â”€â”€â”€ Low Voltage â”€â”€â”€ -->
+  <div class="category-section visible" id="cat-low-voltage">
+    <h2 class="text-2xl font-black mb-1" style="letter-spacing:-.02em;">Low Voltage</h2>
+    <p class="text-sm mb-8" style="color:#777;">Connectors, junction boxes and LV accessories for distribution systems up to 1 kV.</p>
+    <div class="product-grid mb-16">
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/2.webp" alt="APG-B2 16-70mm 2Bolt" class="h-full w-full object-contain p-4"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Low Voltage</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">APG-B2 16-70mm 2Bolt</h4>
+          <p class="text-xs mb-3" style="color:#888;">2-bolt parallel connector, 16â€“70 mmÂ² cable range.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/1.jpg" alt="APG-C3 150-240mm 3Bolt" class="h-full w-full object-contain p-4"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Low Voltage</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">APG-C3 150-240mm 3Bolt</h4>
+          <p class="text-xs mb-3" style="color:#888;">3-bolt parallel connector, 150â€“240 mmÂ² heavy cable range.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/lv-es1500.jpg" alt="ES1500" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=ES1500'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Low Voltage</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">ES1500</h4>
+          <p class="text-xs mb-3" style="color:#888;">LV electrical accessory â€” contact us for full specifications.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/lv-jbc1.jpg" alt="JBC-1 35-70mm" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=JBC-1'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Low Voltage</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">JBC-1 35-70mm</h4>
+          <p class="text-xs mb-3" style="color:#888;">Insulation piercing connector, 35â€“70 mmÂ² service cable.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/lv-jbc2.jpg" alt="JBC-2 35-150mm" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=JBC-2'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Low Voltage</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">JBC-2 35-150mm</h4>
+          <p class="text-xs mb-3" style="color:#888;">Insulation piercing connector, 35â€“150 mmÂ² main cable range.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- â”€â”€â”€ Instruments / Meters â”€â”€â”€ -->
+  <div class="category-section visible" id="cat-instruments">
+    <h2 class="text-2xl font-black mb-1" style="letter-spacing:-.02em;">Instruments / Meters</h2>
+    <p class="text-sm mb-6" style="color:#777;">Power quality analysers, clamp meters, multimeters and earth testers from Fluke, Hototech, Extech and PROVA.</p>
+
+    <!-- Fluke -->
+    <h3 class="text-base font-bold uppercase tracking-wider mb-4" style="color:#555;">Fluke</h3>
+    <div class="product-grid mb-10">
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/fluke-9040uk.jpg" alt="Fluke 9040UK" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=Fluke+9040UK'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Fluke</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">Fluke 9040UK</h4>
+          <p class="text-xs mb-3" style="color:#888;">Phase rotation indicator â€” non-contact, 100â€“600 V AC, 15â€“400 Hz.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/fluke-f1664fc.jpg" alt="Fluke F1664FC" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=Fluke+F1664FC'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Fluke</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">Fluke F1664FC</h4>
+          <p class="text-xs mb-3" style="color:#888;">Insulation resistance tester, 50â€“1000 V, Bluetooth, IR/PI/DD/SV/DAR tests.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/fluke-1623-2-geo.webp" alt="Fluke 1623-2 GEO" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=Fluke+1623-2'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Fluke</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">Fluke 1623-2 GEO</h4>
+          <p class="text-xs mb-3" style="color:#888;">Earth ground tester, 4-pole Wenner, soil resistivity, clamp-on mode.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/fluke-323.jpg" alt="Fluke 323" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=Fluke+323'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Fluke</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">Fluke 323</h4>
+          <p class="text-xs mb-3" style="color:#888;">True-RMS clamp meter, 400 A AC, 600 V, CAT III â€” compact and rugged.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Hototech -->
+    <h3 class="text-base font-bold uppercase tracking-wider mb-4" style="color:#555;">Hototech</h3>
+    <div class="product-grid mb-10">
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-fr2000.jpg" alt="Hototech FR2000" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=FR2000'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">FR2000</h4>
+          <p class="text-xs mb-3" style="color:#888;">Digital insulation / continuity tester with auto-discharge function.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-113a.webp" alt="Hototech HT113A" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT113A'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT113A</h4>
+          <p class="text-xs mb-3" style="color:#888;">AC clamp meter, 600 A, True-RMS, diode test, NCV detection.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-113b.jpeg" alt="Hototech HT113B" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT113B'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT113B</h4>
+          <p class="text-xs mb-3" style="color:#888;">AC/DC clamp meter, 600 A, backlit display, data hold, auto power-off.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-113c.jpg" alt="Hototech HT113C" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT113C'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT113C</h4>
+          <p class="text-xs mb-3" style="color:#888;">Clamp meter with temperature measurement, 1000 A AC, T-RMS.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-118a.jpg" alt="Hototech HT118A" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT118A'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT118A</h4>
+          <p class="text-xs mb-3" style="color:#888;">Digital multimeter, 6000 counts, auto-ranging, capacitance & frequency.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-118c.jpg" alt="Hototech HT118C" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT118C'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT118C</h4>
+          <p class="text-xs mb-3" style="color:#888;">True-RMS multimeter, 6000 counts, NCV, live wire detection.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-118d.webp" alt="Hototech HT118D" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT118D'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT118D</h4>
+          <p class="text-xs mb-3" style="color:#888;">Auto-ranging multimeter with bar graph display, 10 A current measurement.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-200a.webp" alt="Hototech HT200A" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT200A'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT200A</h4>
+          <p class="text-xs mb-3" style="color:#888;">Pen-type clamp meter, 200 A AC, compact for tight panel spaces.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-200d.webp" alt="Hototech HT200D" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT200D'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT200D</h4>
+          <p class="text-xs mb-3" style="color:#888;">Pen clamp meter, AC/DC 200 A, True-RMS, NCV, data hold.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-206a.webp" alt="Hototech HT206A" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT206A'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT206A</h4>
+          <p class="text-xs mb-3" style="color:#888;">Clamp meter 600 A, 6000 counts, capacitance, frequency, temperature.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-206b.webp" alt="Hototech HT206B" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT206B'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT206B</h4>
+          <p class="text-xs mb-3" style="color:#888;">600 A clamp meter, backlit LCD, True-RMS, continuity buzzer.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-206d.webp" alt="Hototech HT206D" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT206D'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT206D</h4>
+          <p class="text-xs mb-3" style="color:#888;">AC/DC 1000 A clamp meter, 6000 counts, Bluetooth data logging.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ht-830l.jpg" alt="Hototech HT830L" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=HT830L'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Hototech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">HT830L</h4>
+          <p class="text-xs mb-3" style="color:#888;">Pocket digital multimeter, 2000 counts, voltage/resistance/diode test.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Extech -->
+    <h3 class="text-base font-bold uppercase tracking-wider mb-4" style="color:#555;">Extech</h3>
+    <div class="product-grid mb-10">
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ex-350.png" alt="Extech EX350" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=EX350'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Extech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">EX350</h4>
+          <p class="text-xs mb-3" style="color:#888;">True-RMS auto-ranging multimeter, 4000 counts, CAT III 600 V.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ex-730.png" alt="Extech EX730" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=EX730'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Extech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">EX730</h4>
+          <p class="text-xs mb-3" style="color:#888;">12-function True-RMS industrial multimeter, 40 MÎ© resistance, thermometer.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ex-830.png" alt="Extech EX830" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=EX830'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Extech</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">EX830</h4>
+          <p class="text-xs mb-3" style="color:#888;">Industrial True-RMS multimeter, 40 kHz bandwidth, large backlit display.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PROVA -->
+    <h3 class="text-base font-bold uppercase tracking-wider mb-4" style="color:#555;">PROVA</h3>
+    <div class="product-grid mb-16">
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/prova-901.jpg" alt="PROVA901" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=PROVA901'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">PROVA</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">PROVA 901</h4>
+          <p class="text-xs mb-3" style="color:#888;">Solar power analyser â€” irradiance, temperature, efficiency measurement.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- â”€â”€â”€ MCCB & MCB â”€â”€â”€ -->
+  <div class="category-section visible" id="cat-mccb-mcb">
+    <h2 class="text-2xl font-black mb-1" style="letter-spacing:-.02em;">MCCB &amp; MCB Circuit Breaker</h2>
+    <p class="text-sm mb-6" style="color:#777;">Miniature and moulded-case circuit breakers from Schneider Electric and Siemens for residential, commercial and industrial applications.</p>
+
+    <!-- Schneider -->
+    <h3 class="text-base font-bold uppercase tracking-wider mb-4" style="color:#555;">Schneider Electric</h3>
+    <div class="product-grid mb-10">
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/cb-a9r52491.png" alt="A9R52491" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=A9R52491'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Schneider</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">Acti9 iID A9R52491</h4>
+          <p class="text-xs mb-3" style="color:#888;">RCCB 4P, 100 A, 30 mA, Type AC â€” residual current circuit breaker.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/cb-lv429640.png" alt="LV429640" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=LV429640'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Schneider</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">ComPact NSX100F LV429640</h4>
+          <p class="text-xs mb-3" style="color:#888;">36 kA @ 415 V AC, TMD trip unit 100 A, 4-pole MCCB.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/cb-lv430851.png" alt="LV430851" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=LV430851'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Schneider</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">ComPact NSX160N LV430851</h4>
+          <p class="text-xs mb-3" style="color:#888;">50 kA @ 415 V AC, TMD trip unit 125 A, 4-pole MCCB.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/cb-lv432694.png" alt="LV432694" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=LV432694'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Schneider</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">ComPact NSX400N LV432694</h4>
+          <p class="text-xs mb-3" style="color:#888;">50 kA @ 415 V, MicroLogic 2.3 trip unit 400 A, 3-pole.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/cb-lv432777.png" alt="LV432777" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=LV432777'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Schneider</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">ComPact NSX400H LV432777</h4>
+          <p class="text-xs mb-3" style="color:#888;">70 kA @ 415 V, MicroLogic 2.3 M trip 320 A, high breaking capacity.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/cb-lv432877.png" alt="LV432877" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=LV432877'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Schneider</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">ComPact NSX630F LV432877</h4>
+          <p class="text-xs mb-3" style="color:#888;">36 kA @ 415 V, MicroLogic 2.3 trip unit 630 A, 3-pole.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/cb-lv525313.png" alt="LV525313" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=LV525313'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Schneider</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">EasyPact CVS250B LV525313</h4>
+          <p class="text-xs mb-3" style="color:#888;">25 kA @ 415 V, thermal-magnetic, 250 A rating, cost-effective MCCB.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Siemens -->
+    <h3 class="text-base font-bold uppercase tracking-wider mb-4" style="color:#555;">Siemens</h3>
+    <div class="product-grid mb-16">
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/cb-3va1450.jpg" alt="3VA1450-4EF32" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=3VA1450'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Siemens</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">3VA1450-4EF32</h4>
+          <p class="text-xs mb-3" style="color:#888;">3VA1 frame, Icu 36 kA @ 415 V, 3-pole, 450 A, class S breaking.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/cb-3vl1710.webp" alt="3VL1710-1DD3" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=3VL1710'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Siemens</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">3VL1710-1DD3</h4>
+          <p class="text-xs mb-3" style="color:#888;">VL160X, Icu 55 kA / 415 V AC, 3-pole, standard breaking capacity.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/cb-3vu1340.jpg" alt="3VU1340-1MG00" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=3VU1340'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Siemens</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">3VU1340-1MG00</h4>
+          <p class="text-xs mb-3" style="color:#888;">1â€“1.6 A motor & line protection, 415 V, 100 kA short-circuit rating.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- â”€â”€â”€ Soft Starters â”€â”€â”€ -->
+  <div class="category-section visible" id="cat-soft-starters">
+    <h2 class="text-2xl font-black mb-1" style="letter-spacing:-.02em;">Soft Starters</h2>
+    <p class="text-sm mb-6" style="color:#777;">Siemens SIRIUS soft starters to reduce motor inrush current and mechanical stress on startup.</p>
+
+    <h3 class="text-base font-bold uppercase tracking-wider mb-4" style="color:#555;">Siemens</h3>
+    <div class="product-grid mb-16">
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ss-3rw3046.png" alt="3RW3046-1BB14" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=3RW3046'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Siemens</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">SIRIUS 3RW3046-1BB14</h4>
+          <p class="text-xs mb-3" style="color:#888;">Size S3, 80 A, 45 kW/400 V, 200â€“480 V, 110â€“230 V AC/DC control.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ss-3rw4026.jpg" alt="3RW4026-1BB14" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=3RW4026'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Siemens</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">SIRIUS 3RW4026-1BB14</h4>
+          <p class="text-xs mb-3" style="color:#888;">11 kW @ 400 V, 5.5 kW @ 230 V, integrated bypass contactor.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ss-3rw4028.jpg" alt="3RW4028-1BB14" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=3RW4028'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Siemens</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">SIRIUS 3RW4028-1BB14</h4>
+          <p class="text-xs mb-3" style="color:#888;">S0 frame, 38 A, 18.5 kW/400 V, 200â€“480 V AC, 110â€“230 V AC/DC.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/ss-3rw4036.jpg" alt="3RW4036-1BB04" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=3RW4036'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Siemens</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">SIRIUS 3RW4036-1BB04</h4>
+          <p class="text-xs mb-3" style="color:#888;">S2 frame, 45 A, 22 kW/400 V, 200â€“480 V AC, 24 V AC/DC control.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- â”€â”€â”€ Variable Speed Drive â”€â”€â”€ -->
+  <div class="category-section visible" id="cat-vsd">
+    <h2 class="text-2xl font-black mb-1" style="letter-spacing:-.02em;">Variable Speed Drive</h2>
+    <p class="text-sm mb-6" style="color:#777;">Schneider Altivar AC variable frequency drives for precise motor speed and torque control.</p>
+
+    <h3 class="text-base font-bold uppercase tracking-wider mb-4" style="color:#555;">Schneider Electric</h3>
+    <div class="product-grid mb-16">
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/vsd-atv320.png" alt="ATV320U15M2B" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=ATV320'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Schneider</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">Altivar ATV320U15M2B</h4>
+          <p class="text-xs mb-3" style="color:#888;">1.5 kW, 200â€“240 V, 1-phase, compact bookshelf VFD with STO safety.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/vsd-atv340.jpg" alt="ATV340U55N4" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=ATV340'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Schneider</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">Altivar ATV340U55N4</h4>
+          <p class="text-xs mb-3" style="color:#888;">5.5 kW, 400 V, 3-phase, high-performance machine drive, EtherNet/IP.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/vsd-atv630-45.png" alt="ATV630D45N4" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=ATV630+45kW'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Schneider</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">Altivar ATV630D45N4</h4>
+          <p class="text-xs mb-3" style="color:#888;">45 kW / 60 hp, 380â€“480 V, process drive, built-in EMC filter.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="h-44 flex items-center justify-center" style="background:#f5f5f5;">
+          <img src="product-images/vsd-atv630-75.png" alt="ATV630U75N4" class="h-full w-full object-contain p-4" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f0f0f0/999?text=ATV630+7.5kW'"/>
+        </div>
+        <div class="p-4">
+          <span class="badge mb-2">Schneider</span>
+          <h4 class="text-sm font-bold mt-2 mb-1">Altivar ATV630U75N4</h4>
+          <p class="text-xs mb-3" style="color:#888;">7.5 kW / 10 hp, 380â€“480 V, process VFD, Modbus / EtherNet/IP.</p>
+          <a href="index.html#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="text-center py-10 border-t" style="border-color:#ebebeb;">
+    <p class="text-sm mb-4" style="color:#777;">Don't see what you need? We source equipment to specification.</p>
+    <a href="index.html#contact" class="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-bold">
+      Request a Custom Quote
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+</main>
+
+<!-- â”€â”€ Footer â”€â”€ -->
+<footer style="background:#1a1a1a;color:#777;" class="py-8">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs">
+    <span>&copy; 2025 Tec-Global Ltd. All rights reserved.</span>
+    <div class="flex items-center gap-5">
+      <a href="privacy-policy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+      <a href="index.html" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Homepage
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- â•â•â• PRODUCT MODAL â•â•â• -->
+<div id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+  <div id="modal-box">
+    <button id="modal-close" aria-label="Close">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2.5">
+        <path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <div style="background:#f4f4f4;height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+      <img id="modal-img" src="" alt="" style="max-width:100%;max-height:100%;object-fit:contain;padding:1.75rem;transition:opacity .2s;"/>
+    </div>
+    <div style="padding:1.5rem 1.5rem 2rem;">
+      <p id="modal-cat" style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:#334EA2;margin-bottom:.5rem;"></p>
+      <h3 id="modal-name" style="font-size:1.2rem;font-weight:800;color:#1c1c1c;line-height:1.3;margin-bottom:.5rem;"></h3>
+      <p id="modal-desc" style="font-size:.8rem;color:#555;line-height:1.6;margin-bottom:.75rem;"></p>
+      <div style="height:1px;background:#e8e8e8;margin-bottom:1rem;"></div>
+      <p style="font-size:.85rem;color:#666;line-height:1.75;margin-bottom:1.5rem;">
+        Contact us for pricing, availability and full technical specifications.
+        Our engineering team in Kigali, Rwanda will respond within 24 hours.
+      </p>
+      <a href="index.html#contact" id="modal-enquire-btn" class="btn-primary inline-flex items-center gap-2 font-bold" style="padding:.75rem 1.5rem;font-size:.85rem;text-decoration:none;">
+        Enquire About This Product
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // â”€â”€ Nav shadow + mobile menu â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow =
+      window.scrollY > 30 ? '0 2px 20px rgba(0,0,0,.08)' : 'none';
+  });
+
+  const mobBtn = document.getElementById('mob-btn');
+  const mobMenu = document.getElementById('mob-menu');
+  mobBtn.addEventListener('click', () => {
+    const isHidden = mobMenu.classList.toggle('hidden');
+    mobBtn.setAttribute('aria-expanded', String(!isHidden));
+  });
+  mobMenu.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
+      mobMenu.classList.add('hidden');
+      mobBtn.setAttribute('aria-expanded', 'false');
+    })
+  );
+
+  // â”€â”€ Category pills â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  const pills = document.querySelectorAll('.category-pill');
+  const sections = document.querySelectorAll('.category-section');
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const cat = pill.dataset.cat;
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      sections.forEach(sec => {
+        if (cat === 'all') {
+          sec.classList.add('visible');
+        } else {
+          sec.classList.toggle('visible', sec.id === 'cat-' + cat);
+        }
+      });
+      document.querySelector('main').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  // â”€â”€ Product Modal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  const modal     = document.getElementById('product-modal');
+  const modalImg  = document.getElementById('modal-img');
+  const modalName = document.getElementById('modal-name');
+  const modalCat  = document.getElementById('modal-cat');
+  const modalDesc = document.getElementById('modal-desc');
+
+  function openProductModal(name, category, imgSrc, desc) {
+    modalName.textContent = name;
+    modalCat.textContent  = category;
+    modalDesc.textContent = desc;
+    modalImg.style.opacity = '0';
+    modalImg.src = imgSrc;
+    modalImg.alt = name;
+    modalImg.onload = () => { modalImg.style.opacity = '1'; };
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProductModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const img  = card.querySelector('img');
+      const name = card.querySelector('h4')?.textContent?.trim() || '';
+      const cat  = card.querySelector('.badge')?.textContent?.trim() || '';
+      const desc = card.querySelector('p.text-xs')?.textContent?.trim() || '';
+      openProductModal(name, cat, img?.src || '', desc);
+    });
+  });
+
+  document.getElementById('modal-close').addEventListener('click', closeProductModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeProductModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProductModal(); });
+  document.getElementById('modal-enquire-btn').addEventListener('click', closeProductModal);
+</script>
+</body>
+</html>
+

@@ -1,0 +1,174 @@
+:root {
+  --brand-blue: #334ea2;
+  --brand-navy: #202e3f;
+  --brand-soft: #eef1fa;
+}
+
+body {
+  color: var(--brand-navy);
+  font-family: Inter, Arial, sans-serif;
+}
+
+.site-logo {
+  display: block;
+  width: auto;
+  height: 62px;
+  object-fit: contain;
+}
+
+.navbar {
+  min-height: 80px;
+}
+
+.nav-link:hover,
+.site-footer a:hover {
+  color: var(--brand-blue);
+}
+
+.btn-brand {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #fff;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #fff;
+}
+
+.brand-text {
+  color: var(--brand-blue);
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: min(680px, calc(100vh - 80px));
+  align-items: center;
+  overflow: hidden;
+  background: var(--brand-navy);
+  color: #fff;
+}
+
+.hero-video,
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-video {
+  object-fit: cover;
+  opacity: .58;
+}
+
+.hero-shade {
+  background: linear-gradient(90deg, rgba(10, 20, 36, .88), rgba(10, 20, 36, .25));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.section-pad {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.section-tint {
+  background: #f5f6f9;
+}
+
+.service-card,
+.product-card,
+.brand-card {
+  height: 100%;
+  border: 1px solid #e6e9ef;
+  border-radius: .5rem;
+  background: #fff;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.service-card:hover,
+.product-card:hover,
+.brand-card:hover {
+  box-shadow: 0 12px 30px rgba(32, 46, 63, .1);
+  transform: translateY(-3px);
+}
+
+.product-image {
+  display: flex;
+  height: 190px;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: #f6f7f9;
+}
+
+.product-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.brand-image {
+  max-width: 100%;
+  height: 58px;
+  object-fit: contain;
+}
+
+.site-footer {
+  background: var(--brand-navy);
+  color: #c8ced8;
+}
+
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.cms-body {
+  min-height: 100vh;
+  background: #f4f6fa;
+}
+
+.cms-navbar {
+  background: var(--brand-navy);
+}
+
+.cms-navbar .nav-link {
+  color: rgba(255, 255, 255, .85);
+}
+
+.cms-table-image {
+  width: 56px;
+  height: 46px;
+  object-fit: contain;
+  background: #f6f7f9;
+}
+
+@media (max-width: 575.98px) {
+  .site-logo {
+    height: 54px;
+  }
+
+  .navbar {
+    min-height: 72px;
+  }
+
+  .hero-content {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .section-pad {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}

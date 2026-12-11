@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tec-Global Ltd | Electrical Automation — Kigali, Rwanda</title>
+<link rel="icon" type="image/png" href="log.png"/>
+<link rel="apple-touch-icon" href="log.png"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#fff;color:#1c1c1c;overflow-x:hidden;}
+::selection{background:rgba(51,78,162,.15);color:#1c1c1c;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#f4f4f4;}
+::-webkit-scrollbar-thumb{background:#334EA2;}
+
+.nav-link{position:relative;padding-bottom:2px;}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#334EA2;transition:width .3s ease;}
+.nav-link:hover::after{width:100%;}
+.nav-link:hover{color:#334EA2;}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.active{opacity:1;transform:translateY(0);}
+
+.card-hover{transition:transform .3s ease,box-shadow .3s ease;}
+.card-hover:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.1);}
+
+.img-zoom img{transition:transform .6s ease;}
+.img-zoom:hover img{transform:scale(1.04);}
+
+.partner-tile{filter:grayscale(100%);opacity:.45;transition:all .3s ease;}
+.partner-tile:hover{filter:grayscale(0%);opacity:1;}
+
+.product-card{border:1px solid #e8e8e8;transition:border-color .3s ease,box-shadow .3s ease;}
+.product-card:hover{border-color:#334EA2;box-shadow:0 8px 30px rgba(51,78,162,.08);}
+
+.btn-primary{background:#334EA2;color:#fff;transition:background .2s;}
+.btn-primary:hover{background:#202E3F;}
+.btn-outline-white{border:2px solid rgba(255,255,255,.55);color:#fff;transition:background .2s;}
+.btn-outline-white:hover{background:rgba(255,255,255,.12);}
+.btn-outline-dark{border:2px solid #1c1c1c;color:#1c1c1c;transition:all .2s;}
+.btn-outline-dark:hover{background:#1c1c1c;color:#fff;}
+
+input,textarea,select{font-family:'Inter',sans-serif;}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#334EA2!important;}
+
+/* ── Product Modal ───────────────────────────────────────── */
+#product-modal{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;
+  padding:1rem;
+}
+#product-modal.open{display:flex;}
+#modal-box{
+  background:#fff;width:100%;max-width:460px;
+  max-height:90vh;overflow-y:auto;
+  position:relative;border-radius:2px;
+  animation:modalIn .22s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(18px) scale(.97);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+#modal-close{
+  position:absolute;top:10px;right:10px;z-index:10;
+  background:#f0f0f0;border:none;cursor:pointer;
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+#modal-close:hover{background:#e8e8e8;}
+
+/* ── Hero video responsiveness ───────────────────────────── */
+/* Prevent iOS from pausing autoplay video when scrolling */
+#home video {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* On very short viewports (landscape phone) shrink min-height */
+@media (max-height: 500px) {
+  #home { min-height: 400px !important; }
+  #home .font-black { font-size: clamp(1.5rem, 5vw, 3rem) !important; }
+}
+
+/* Ensure nav + hero fill screen without horizontal scroll on mobile */
+@media (max-width: 640px) {
+  #home { height: 100svh; min-height: 520px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div style="background:#1c1c1c;" class="hidden md:block">
+  <div class="max-w-7xl mx-auto px-6 h-9 flex items-center justify-between" style="font-size:11px;color:#888;">
+    <span>KG 15 AVE, Isano Building — Kigali, Rwanda</span>
+    <div class="flex items-center gap-6">
+      <a href="tel:+250788618335" class="hover:text-white transition-colors">+250 788 618 335</a>
+      <span style="color:#444;">|</span>
+      <a href="mailto:info@tec-global.rw" class="hover:text-white transition-colors">info@tec-global.rw</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav" style="background:#fff;border-bottom:1px solid #e8e8e8;position:sticky;top:0;z-index:50;transition:box-shadow .3s;">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <a href="#home">
+      <img src="log.png" alt="Tec-Global Ltd" style="height:62px;width:auto;object-fit:contain;display:block;"/>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="#about"    class="nav-link text-sm font-medium" style="color:#333;">About</a>
+      <a href="#services" class="nav-link text-sm font-medium" style="color:#333;">Services</a>
+      <a href="#products" class="nav-link text-sm font-medium" style="color:#333;">Products</a>
+      <a href="#partners" class="nav-link text-sm font-medium" style="color:#333;">Partners</a>
+      <a href="#contact"  class="nav-link text-sm font-medium" style="color:#333;">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="btn-primary hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold">
+        Get a Quote
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <button id="mob-btn" class="lg:hidden flex flex-col gap-1.5 p-2">
+        <span class="w-6 h-0.5 bg-gray-800 block transition-all"></span>
+        <span class="w-6 h-0.5 bg-gray-800 block transition-all"></span>
+        <span class="w-6 h-0.5 bg-gray-800 block transition-all"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mob-menu" class="hidden lg:hidden" style="background:#fff;border-bottom:1px solid #e8e8e8;position:sticky;top:80px;z-index:49;">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
+    <a href="#about"    class="py-2.5 text-sm font-medium border-b" style="color:#333;border-color:#f0f0f0;">About</a>
+    <a href="#services" class="py-2.5 text-sm font-medium border-b" style="color:#333;border-color:#f0f0f0;">Services</a>
+    <a href="#products" class="py-2.5 text-sm font-medium border-b" style="color:#333;border-color:#f0f0f0;">Products</a>
+    <a href="#partners" class="py-2.5 text-sm font-medium border-b" style="color:#333;border-color:#f0f0f0;">Partners</a>
+    <a href="#contact"  class="py-2.5 text-sm font-medium" style="color:#333;">Contact</a>
+    <a href="#contact" class="btn-primary mt-3 py-3 text-sm font-semibold text-center">Get a Quote</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══ HERO ═══ -->
+<section id="home" class="relative flex items-start overflow-hidden" style="height:100vh;height:100dvh;min-height:580px;">
+
+  <!-- ── Background video (local Kigali footage, primary) ── -->
+  <video
+    autoplay loop muted playsinline
+    class="absolute inset-0 w-full h-full object-cover"
+    style="z-index:0;"
+    aria-hidden="true"
+  >
+    <!-- Local Kigali industrial sunrise video — primary -->
+    <source src="Sunrise_over_Kigali_industrial_e%E2%80%A6_202605291612.mp4" type="video/mp4"/>
+    <!-- Remote fallbacks if local not yet uploaded -->
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-electrical-workers-in-control-room-23693-large.mp4" type="video/mp4"/>
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-electrical-workers-in-power-plant-23493-large.mp4" type="video/mp4"/>
+  </video>
+
+  <!-- ── Layered overlays for readability ── -->
+  <!-- Gradient: dark top + dark bottom, lighter middle so video shows through -->
+  <div class="absolute inset-0 pointer-events-none" style="z-index:1;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,0.55) 0%,
+      rgba(0,0,0,0.15) 35%,
+      rgba(0,0,0,0.15) 60%,
+      rgba(0,0,0,0.70) 100%
+    );"></div>
+  <!-- Left-side darkening so text is always readable -->
+  <div class="absolute inset-0 pointer-events-none" style="z-index:2;
+    background: linear-gradient(
+      90deg,
+      rgba(0,0,0,0.45) 0%,
+      rgba(0,0,0,0.10) 55%,
+      transparent 100%
+    );"></div>
+
+  <!-- ── Hero content — fully responsive ── -->
+  <div
+    class="relative w-full max-w-7xl mx-auto"
+    style="z-index:3; padding: clamp(1rem,4vw,1.5rem); padding-top: clamp(5rem,7vw,6rem);"
+  >
+    <!-- Label -->
+    <p
+      id="hero-label"
+      class="font-bold uppercase tracking-widest mb-3 sm:mb-4"
+      style="font-size:clamp(.6rem,.9vw,.75rem);color:rgba(255,255,255,.72);letter-spacing:.22em;"
+    >
+      Electrical Automation &mdash; Est. 2019, Kigali Rwanda
+    </p>
+
+    <!-- Headline — clamp scales from 32px on small phones to 88px on large screens -->
+    <h1
+      id="hero-title"
+      class="font-extrabold text-white"
+      style="
+        font-size: clamp(1.75rem, 5vw, 4rem);
+        letter-spacing: -.03em;
+        line-height: 1.1;
+        max-width: min(720px, 90vw);
+        margin-bottom: clamp(.75rem,2vw,1.5rem);
+      "
+    >
+      Engineered<br>
+      for Rwanda's<br>
+      <span style="color:#9AB0F0;">Industrial Future</span>
+    </h1>
+
+    <!-- Sub-headline -->
+    <p
+      id="hero-desc"
+      style="
+        font-size: clamp(.8rem,1.4vw,1.125rem);
+        color: rgba(255,255,255,.82);
+        line-height: 1.65;
+        max-width: min(520px, 88vw);
+        margin-bottom: clamp(1.5rem,3vw,2rem);
+      "
+    >
+      Supply, installation, maintenance and upgrades for MV/LV
+      electrical systems &mdash; powered by ABB, Schneider Electric and Siemens.
+    </p>
+
+    <!-- CTA buttons — stack on mobile, row on sm+ -->
+    <div id="hero-ctas" class="flex flex-col sm:flex-row gap-3" style="max-width:min(480px,90vw);">
+      <a
+        href="#contact"
+        class="btn-primary inline-flex items-center justify-center gap-2 font-bold"
+        style="padding: clamp(.7rem,1.5vw,.875rem) clamp(1.25rem,3vw,1.75rem); font-size:clamp(.8rem,1.1vw,.875rem);"
+      >
+        Request a Quote
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a
+        href="#services"
+        class="btn-outline-white inline-flex items-center justify-center gap-2 font-bold"
+        style="padding: clamp(.7rem,1.5vw,.875rem) clamp(1.25rem,3vw,1.75rem); font-size:clamp(.8rem,1.1vw,.875rem);"
+      >
+        Our Services
+      </a>
+    </div>
+  </div>
+
+  <!-- ── Bottom status bar ── -->
+  <div
+    class="absolute bottom-0 left-0 right-0"
+    style="z-index:4; background:rgba(0,0,0,.35); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid rgba(255,255,255,.12);"
+  >
+    <div
+      class="max-w-7xl mx-auto flex items-center justify-between"
+      style="padding: 0 clamp(1rem,4vw,1.5rem); height:clamp(44px,6vw,56px);"
+    >
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 rounded-full flex-shrink-0" style="background:#4ade80;box-shadow:0 0 6px #4ade80;"></div>
+        <span class="font-medium text-white truncate" style="font-size:clamp(.65rem,.9vw,.75rem);opacity:.85;">
+          Tec-Global Ltd &mdash; Operations Active
+        </span>
+      </div>
+      <div class="hidden sm:flex items-center gap-3 md:gap-6 text-white flex-shrink-0" style="font-size:clamp(.6rem,.8vw,.7rem);opacity:.6;">
+        <span>ABB Certified</span>
+        <span class="hidden md:inline">•</span>
+        <span class="hidden md:inline">Schneider Partner</span>
+        <span class="hidden lg:inline">•</span>
+        <span class="hidden lg:inline">Siemens Dealer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HIGHLIGHT CARDS ═══ -->
+<section style="background:#f4f4f4;border-bottom:1px solid #e8e8e8;">
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <div class="reveal card-hover bg-white p-6" style="border-left:3px solid #334EA2;">
+        <div class="w-10 h-10 flex items-center justify-center mb-4" style="background:#EEF1FA;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#334EA2" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3 class="text-base font-bold mb-2">Supply</h3>
+        <p class="text-sm mb-4" style="color:#666;line-height:1.6;">Certified electrical equipment from global manufacturers, delivered to your site.</p>
+        <a href="#services" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">
+          Learn more <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="reveal card-hover bg-white p-6" style="border-left:3px solid #334EA2;">
+        <div class="w-10 h-10 flex items-center justify-center mb-4" style="background:#EEF1FA;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#334EA2" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg>
+        </div>
+        <h3 class="text-base font-bold mb-2">Installation</h3>
+        <p class="text-sm mb-4" style="color:#666;line-height:1.6;">Professional MV/LV system installation by IEC-certified engineers across Rwanda.</p>
+        <a href="#services" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">
+          Learn more <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="reveal card-hover bg-white p-6" style="border-left:3px solid #334EA2;">
+        <div class="w-10 h-10 flex items-center justify-center mb-4" style="background:#EEF1FA;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#334EA2" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <h3 class="text-base font-bold mb-2">Maintenance</h3>
+        <p class="text-sm mb-4" style="color:#666;line-height:1.6;">Scheduled and emergency service programs to maximise uptime and extend equipment life.</p>
+        <a href="#services" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">
+          Learn more <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="reveal card-hover bg-white p-6" style="border-left:3px solid #334EA2;">
+        <div class="w-10 h-10 flex items-center justify-center mb-4" style="background:#EEF1FA;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#334EA2" stroke-width="2"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+        </div>
+        <h3 class="text-base font-bold mb-2">Upgrades</h3>
+        <p class="text-sm mb-4" style="color:#666;line-height:1.6;">Modernise legacy electrical infrastructure with energy-efficient, smart automation technology.</p>
+        <a href="#services" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">
+          Learn more <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section id="stats-section" style="background:#fff;border-bottom:1px solid #e8e8e8;">
+  <div class="max-w-7xl mx-auto px-6 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x" style="border-color:#e8e8e8;">
+      <div class="reveal text-center py-8 md:px-12">
+        <div class="text-5xl font-black mb-1" style="color:#334EA2;letter-spacing:-.03em;">
+          <span class="stat-counter" data-target="7" data-suffix="+">0</span>
+        </div>
+        <div class="text-sm font-semibold mb-1">Years of Experience</div>
+        <div class="text-xs" style="color:#999;">Serving Rwanda since 2019</div>
+      </div>
+      <div class="reveal text-center py-8 md:px-12">
+        <div class="text-5xl font-black mb-1" style="color:#334EA2;letter-spacing:-.03em;">
+          <span class="stat-counter" data-target="500" data-suffix="+">0</span>
+        </div>
+        <div class="text-sm font-semibold mb-1">Projects Completed</div>
+        <div class="text-xs" style="color:#999;">Across Rwanda &amp; East Africa</div>
+      </div>
+      <div class="reveal text-center py-8 md:px-12">
+        <div class="text-5xl font-black mb-1" style="color:#334EA2;letter-spacing:-.03em;">
+          <span class="stat-counter" data-target="9" data-suffix="">0</span>
+        </div>
+        <div class="text-sm font-semibold mb-1">Global Partners</div>
+        <div class="text-xs" style="color:#999;">ABB, Schneider, Siemens, CNC &amp; more</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT — image left, text right ═══ -->
+<section id="about" style="background:#fff;">
+  <div class="max-w-7xl mx-auto px-6 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal img-zoom overflow-hidden" style="aspect-ratio:4/3;">
+        <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?auto=format&fit=crop&w=900&q=80"
+             alt="Electrical installation Rwanda"
+             class="w-full h-full object-cover"
+             onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80'"/>
+      </div>
+      <div class="reveal">
+        <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#334EA2;letter-spacing:.2em;">About Tec-Global</p>
+        <h2 class="text-4xl font-black mb-5" style="letter-spacing:-.02em;line-height:1.15;">Rwanda's Premier Electrical Automation Company</h2>
+        <p class="text-base mb-4" style="color:#555;line-height:1.75;">
+          Founded in 2019 and headquartered in Kigali, Tec-Global Ltd specialises in the supply, installation, maintenance and upgrading of medium and low voltage electrical systems for Rwanda's growing industrial and commercial sectors.
+        </p>
+        <p class="text-base mb-8" style="color:#555;line-height:1.75;">
+          We are an authorised dealer and certified installer for the world's leading electrical engineering brands — bridging international technology with deep local expertise to deliver reliable, safe, and efficient power solutions.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-bold">
+            Contact Us <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#services" class="btn-outline-dark inline-flex items-center gap-2 px-6 py-3 text-sm font-bold">
+            Our Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURE — dark bg, text left, image right ═══ -->
+<section style="background:#1c1c1c;">
+  <div class="max-w-7xl mx-auto px-6 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal order-2 lg:order-1">
+        <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#334EA2;letter-spacing:.2em;">Technical Capability</p>
+        <h2 class="text-4xl font-black mb-5 text-white" style="letter-spacing:-.02em;line-height:1.15;">From 415V Boards to 36kV Switchgear</h2>
+        <p class="text-base mb-6" style="color:#aaa;line-height:1.75;">
+          Our engineers are trained and certified across the full voltage spectrum — from LV distribution panels and motor control centres to medium voltage switchgear and outdoor surge protection systems.
+        </p>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:#334EA2;">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </div>
+            <span class="text-sm" style="color:#ccc;">MV Switchgear — up to 36kV, IEC 62271 compliant</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:#334EA2;">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </div>
+            <span class="text-sm" style="color:#ccc;">LV Distribution Boards and Motor Control Centres</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:#334EA2;">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </div>
+            <span class="text-sm" style="color:#ccc;">Variable Speed Drives, Soft Starters &amp; Automation</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:#334EA2;">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </div>
+            <span class="text-sm" style="color:#ccc;">Ground resistance &amp; earth testing instruments (Fluke)</span>
+          </li>
+        </ul>
+        <a href="#products" class="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-bold">
+          View Products <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="reveal img-zoom overflow-hidden order-1 lg:order-2" style="aspect-ratio:4/3;">
+        <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=80"
+             alt="Electrical panel switchgear"
+             class="w-full h-full object-cover"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES GRID ═══ -->
+<section id="services" style="background:#f4f4f4;">
+  <div class="max-w-7xl mx-auto px-6 py-20">
+    <div class="reveal text-center mb-14">
+      <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#334EA2;letter-spacing:.2em;">What We Offer</p>
+      <h2 class="text-4xl font-black" style="letter-spacing:-.02em;">Our Services</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="reveal card-hover bg-white overflow-hidden group">
+        <div class="h-48 img-zoom overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80"
+               alt="Supply" class="w-full h-full object-cover"
+               onerror="this.parentElement.style.background='#e8e8e8'"/>
+        </div>
+        <div class="p-6">
+          <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#334EA2;">01</p>
+          <h3 class="text-lg font-bold mb-2">Supply</h3>
+          <p class="text-sm mb-4" style="color:#666;line-height:1.6;">We source and supply premium electrical equipment from globally certified manufacturers including ABB, Schneider Electric and Siemens.</p>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">
+            Request Supply <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal card-hover bg-white overflow-hidden group">
+        <div class="h-48 img-zoom overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80"
+               alt="Installation" class="w-full h-full object-cover"/>
+        </div>
+        <div class="p-6">
+          <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#334EA2;">02</p>
+          <h3 class="text-lg font-bold mb-2">Installation</h3>
+          <p class="text-sm mb-4" style="color:#666;line-height:1.6;">Expert installation of medium and low voltage systems, switchgear, motor control centres and automation panels — engineered for safety.</p>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">
+            Get Installation <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal card-hover bg-white overflow-hidden group">
+        <div class="h-48 img-zoom overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80"
+               alt="Maintenance" class="w-full h-full object-cover"/>
+        </div>
+        <div class="p-6">
+          <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#334EA2;">03</p>
+          <h3 class="text-lg font-bold mb-2">Maintenance</h3>
+          <p class="text-sm mb-4" style="color:#666;line-height:1.6;">Scheduled and emergency maintenance programs for all electrical systems — minimising downtime and extending equipment life.</p>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">
+            Schedule Service <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal card-hover bg-white overflow-hidden group">
+        <div class="h-48 img-zoom overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80"
+               alt="Solar" class="w-full h-full object-cover"/>
+        </div>
+        <div class="p-6">
+          <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#334EA2;">04</p>
+          <h3 class="text-lg font-bold mb-2">Solar Energy</h3>
+          <p class="text-sm mb-4" style="color:#666;line-height:1.6;">Solar water heating systems by Linuo Ritter — flat plate collectors for residential and commercial applications.</p>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">
+            Learn More <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal card-hover bg-white overflow-hidden group">
+        <div class="h-48 img-zoom overflow-hidden" style="background:#f0f0f0;">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"
+               alt="Upgrades" class="w-full h-full object-cover"/>
+        </div>
+        <div class="p-6">
+          <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#334EA2;">05</p>
+          <h3 class="text-lg font-bold mb-2">System Upgrades</h3>
+          <p class="text-sm mb-4" style="color:#666;line-height:1.6;">Modernise aging electrical infrastructure with smart, energy-efficient upgrades — replacing obsolete equipment with current-generation automation.</p>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold" style="color:#334EA2;">
+            Plan Upgrade <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- CTA card -->
+      <div class="reveal flex flex-col items-start justify-between p-8" style="background:#334EA2;">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest mb-3 text-white" style="opacity:.8;">Ready to Start?</p>
+          <h3 class="text-2xl font-black text-white mb-4" style="line-height:1.2;">Get a Quote for Your Project</h3>
+          <p class="text-sm text-white mb-6" style="opacity:.85;line-height:1.6;">Our Kigali engineering team responds within 24 hours.</p>
+        </div>
+        <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold bg-white hover:bg-gray-100 transition-colors" style="color:#334EA2;">
+          Contact Us <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section id="products" style="background:#fff;">
+  <div class="max-w-7xl mx-auto px-6 py-20">
+    <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#334EA2;letter-spacing:.2em;">Product Range</p>
+        <h2 class="text-4xl font-black" style="letter-spacing:-.02em;">Featured Products</h2>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="products.html" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold">
+          View All Products <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-1 text-sm font-bold" style="color:#334EA2;">
+          Enquire <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <!-- cj19s.png -->
+      <div class="reveal product-card group cursor-pointer overflow-hidden">
+        <div class="h-48 flex items-center justify-center overflow-hidden" style="background:#f9f9f9;">
+          <img
+            src="cj19s.png"
+            alt="CJ19S"
+            class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"/>
+        </div>
+        <div class="p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:#334EA2;">Low Voltage</p>
+          <h4 class="text-sm font-bold mb-1" style="line-height:1.4;">CJ19S</h4>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold mt-2" style="color:#334EA2;">
+            Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- cjx2s ac contactor.png -->
+      <div class="reveal product-card group cursor-pointer overflow-hidden">
+        <div class="h-48 flex items-center justify-center overflow-hidden" style="background:#f9f9f9;">
+          <img
+            src="cjx2s%20ac%20contactor.png"
+            alt="CJX2S AC Contactor"
+            class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"/>
+        </div>
+        <div class="p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:#334EA2;">Low Voltage</p>
+          <h4 class="text-sm font-bold mb-1" style="line-height:1.4;">CJX2S AC Contactor</h4>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold mt-2" style="color:#334EA2;">
+            Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- YCB7-63Ｎ-1P-MCB.jpg -->
+      <div class="reveal product-card group cursor-pointer overflow-hidden">
+        <div class="h-48 flex items-center justify-center overflow-hidden" style="background:#f9f9f9;">
+          <img
+            src="YCB7-63%EF%BC%AE-1P-MCB.jpg"
+            alt="YCB7-63N 1P MCB"
+            class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"/>
+        </div>
+        <div class="p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:#334EA2;">MCCB &amp; MCB</p>
+          <h4 class="text-sm font-bold mb-1" style="line-height:1.4;">YCB7-63N 1P MCB</h4>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold mt-2" style="color:#334EA2;">
+            Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- YCB7-63Ｎ-4P-MCB.webp -->
+      <div class="reveal product-card group cursor-pointer overflow-hidden">
+        <div class="h-48 flex items-center justify-center overflow-hidden" style="background:#f9f9f9;">
+          <img
+            src="YCB7-63%EF%BC%AE-4P-MCB.webp"
+            alt="YCB7-63N 4P MCB"
+            class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"/>
+        </div>
+        <div class="p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:#334EA2;">MCCB &amp; MCB</p>
+          <h4 class="text-sm font-bold mb-1" style="line-height:1.4;">YCB7-63N 4P MCB</h4>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold mt-2" style="color:#334EA2;">
+            Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- YCB9HL-63-product-description1.jpg -->
+      <div class="reveal product-card group cursor-pointer overflow-hidden">
+        <div class="h-48 flex items-center justify-center overflow-hidden" style="background:#f9f9f9;">
+          <img
+            src="YCB9HL-63-product-description1.jpg"
+            alt="YCB9HL-63"
+            class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"/>
+        </div>
+        <div class="p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:#334EA2;">MCCB &amp; MCB</p>
+          <h4 class="text-sm font-bold mb-1" style="line-height:1.4;">YCB9HL-63</h4>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold mt-2" style="color:#334EA2;">
+            Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- YCM8RT-400H-3P45.jpg -->
+      <div class="reveal product-card group cursor-pointer overflow-hidden">
+        <div class="h-48 flex items-center justify-center overflow-hidden" style="background:#f9f9f9;">
+          <img
+            src="YCM8RT-400H-3P45.jpg"
+            alt="YCM8RT-400H 3P45"
+            class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"/>
+        </div>
+        <div class="p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:#334EA2;">MCCB &amp; MCB</p>
+          <h4 class="text-sm font-bold mb-1" style="line-height:1.4;">YCM8RT-400H 3P45</h4>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold mt-2" style="color:#334EA2;">
+            Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- YCS6-B-4P-20-40.webp -->
+      <div class="reveal product-card group cursor-pointer overflow-hidden">
+        <div class="h-48 flex items-center justify-center overflow-hidden" style="background:#f9f9f9;">
+          <img
+            src="YCS6-B-4P-20-40.webp"
+            alt="YCS6-B 4P 20-40A"
+            class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"/>
+        </div>
+        <div class="p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:#334EA2;">MCCB &amp; MCB</p>
+          <h4 class="text-sm font-bold mb-1" style="line-height:1.4;">YCS6-B 4P 20-40A</h4>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold mt-2" style="color:#334EA2;">
+            Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- YCV8-Voltage-Relay8.webp -->
+      <div class="reveal product-card group cursor-pointer overflow-hidden">
+        <div class="h-48 flex items-center justify-center overflow-hidden" style="background:#f9f9f9;">
+          <img
+            src="YCV8-Voltage-Relay8.webp"
+            alt="YCV8 Voltage Relay 8"
+            class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"/>
+        </div>
+        <div class="p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:#334EA2;">Instruments / Meters</p>
+          <h4 class="text-sm font-bold mb-1" style="line-height:1.4;">YCV8 Voltage Relay 8</h4>
+          <a href="#contact" class="inline-flex items-center gap-1 text-xs font-bold mt-2" style="color:#334EA2;">
+            Enquire <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARTNERS ═══ -->
+<section id="partners" style="background:#f4f4f4;border-top:1px solid #e8e8e8;border-bottom:1px solid #e8e8e8;">
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="reveal text-center mb-12">
+      <h2 class="text-3xl font-black" style="letter-spacing:-.02em;">Featured Brands</h2>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-5">
+      <div class="reveal partner-tile flex items-center justify-center p-5 bg-white" style="border:1px solid #e8e8e8;height:90px;">
+        <img src="https://tec-global.rw/assets/img/clients/abb.png" alt="ABB" class="max-h-full max-w-full object-contain" style="max-height:50px;"
+          onerror="this.outerHTML='<span class=\'text-xl font-black\' style=\'color:#1c1c1c;\'>ABB</span>'"/>
+      </div>
+      <div class="reveal partner-tile flex items-center justify-center p-5 bg-white" style="border:1px solid #e8e8e8;height:90px;">
+        <img src="https://tec-global.rw/assets/img/clients/schneider.png" alt="Schneider Electric" class="max-h-full max-w-full object-contain" style="max-height:50px;"
+          onerror="this.outerHTML='<span class=\'text-sm font-black text-center\' style=\'color:#1c1c1c;\'>Schneider Electric</span>'"/>
+      </div>
+      <div class="reveal partner-tile flex items-center justify-center p-5 bg-white" style="border:1px solid #e8e8e8;height:90px;">
+        <img src="https://tec-global.rw/assets/img/clients/siemens.png" alt="Siemens" class="max-h-full max-w-full object-contain" style="max-height:50px;"
+          onerror="this.outerHTML='<span class=\'text-lg font-black\' style=\'color:#1c1c1c;\'>Siemens</span>'"/>
+      </div>
+      <div class="reveal partner-tile flex items-center justify-center p-5 bg-white" style="border:1px solid #e8e8e8;height:90px;">
+        <img src="cnc.webp" alt="CNC Electric" class="max-h-full max-w-full object-contain" style="max-height:50px;"
+          onerror="this.outerHTML='<span class=\'text-sm font-black text-center\' style=\'color:#1c1c1c;\'>CNC Electric</span>'"/>
+      </div>
+      <div class="reveal partner-tile flex items-center justify-center p-5 bg-white" style="border:1px solid #e8e8e8;height:90px;">
+        <img src="https://tec-global.rw/assets/img/clients/fluke.png" alt="Fluke" class="max-h-full max-w-full object-contain" style="max-height:50px;"
+          onerror="this.outerHTML='<span class=\'text-lg font-black\' style=\'color:#1c1c1c;\'>Fluke</span>'"/>
+      </div>
+      <div class="reveal partner-tile flex items-center justify-center p-5 bg-white" style="border:1px solid #e8e8e8;height:90px;">
+        <img src="https://tec-global.rw/assets/img/clients/hototech.png" alt="Hototech" class="max-h-full max-w-full object-contain" style="max-height:50px;"
+          onerror="this.outerHTML='<span class=\'text-sm font-black\' style=\'color:#1c1c1c;\'>Hototech</span>'"/>
+      </div>
+      <div class="reveal partner-tile flex items-center justify-center p-5 bg-white" style="border:1px solid #e8e8e8;height:90px;">
+        <img src="https://tec-global.rw/assets/img/clients/chz.jpg" alt="CHZ" class="max-h-full max-w-full object-contain" style="max-height:50px;"
+          onerror="this.outerHTML='<span class=\'text-xl font-black\' style=\'color:#1c1c1c;\'>CHZ</span>'"/>
+      </div>
+      <div class="reveal partner-tile flex items-center justify-center p-5 bg-white" style="border:1px solid #e8e8e8;height:90px;">
+        <img src="https://tec-global.rw/assets/img/clients/cps_generators.jpg" alt="CPS Generators" class="max-h-full max-w-full object-contain" style="max-height:50px;"
+          onerror="this.outerHTML='<span class=\'text-xs font-black text-center\' style=\'color:#1c1c1c;\'>CPS Generators</span>'"/>
+      </div>
+      <div class="reveal partner-tile flex items-center justify-center p-5 bg-white" style="border:1px solid #e8e8e8;height:90px;">
+        <img src="https://tec-global.rw/assets/img/clients/linuo_ritter.png" alt="Linuo Ritter" class="max-h-full max-w-full object-contain" style="max-height:50px;"
+          onerror="this.outerHTML='<span class=\'text-xs font-black text-center\' style=\'color:#1c1c1c;\'>Linuo Ritter</span>'"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" style="background:#fff;">
+  <div class="max-w-7xl mx-auto px-6 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+
+      <div class="reveal">
+        <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#334EA2;letter-spacing:.2em;">Get in Touch</p>
+        <h2 class="text-4xl font-black mb-5" style="letter-spacing:-.02em;line-height:1.2;">Request a Quote</h2>
+        <p class="text-base mb-10" style="color:#555;line-height:1.75;">
+          Our Kigali engineering team is ready to discuss your project requirements, provide technical consultation and deliver a tailored solution.
+        </p>
+        <div class="space-y-6 mb-10">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 flex items-center justify-center flex-shrink-0" style="background:#EEF1FA;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#334EA2" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:#999;">Address</div>
+              <div class="text-sm font-medium">KG 15 AVE, Isano Building<br>Kigali, Rwanda — P.O Box 3606</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 flex items-center justify-center flex-shrink-0" style="background:#EEF1FA;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#334EA2" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:#999;">Phone</div>
+              <a href="tel:+250788618335" class="text-sm font-medium hover:text-red-600 transition-colors">+250 788 618 335</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 flex items-center justify-center flex-shrink-0" style="background:#EEF1FA;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#334EA2" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:#999;">Email</div>
+              <a href="mailto:info@tec-global.rw" class="text-sm font-medium block hover:text-red-600 transition-colors">info@tec-global.rw</a>
+              <a href="mailto:tecglobalrw@gmail.com" class="text-sm hover:text-red-600 transition-colors" style="color:#777;">tecglobalrw@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form id="cform" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color:#333;">Name *</label>
+              <input type="text" required placeholder="Your full name" class="w-full px-4 py-3 text-sm transition-all" style="border:1px solid #e8e8e8;background:#fafafa;color:#1c1c1c;"/>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color:#333;">Email *</label>
+              <input type="email" required placeholder="your@email.com" class="w-full px-4 py-3 text-sm transition-all" style="border:1px solid #e8e8e8;background:#fafafa;color:#1c1c1c;"/>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color:#333;">Company</label>
+            <input type="text" placeholder="Your company name" class="w-full px-4 py-3 text-sm transition-all" style="border:1px solid #e8e8e8;background:#fafafa;color:#1c1c1c;"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color:#333;">Service Required</label>
+            <select class="w-full px-4 py-3 text-sm transition-all appearance-none" style="border:1px solid #e8e8e8;background:#fafafa;color:#555;">
+              <option value="">Select a service...</option>
+              <option>Supply</option>
+              <option>Installation</option>
+              <option>Maintenance</option>
+              <option>System Upgrade</option>
+              <option>Solar Energy</option>
+              <option>Other / Consultation</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color:#333;">Message *</label>
+            <textarea required rows="4" placeholder="Describe your project or requirements..." class="w-full px-4 py-3 text-sm transition-all resize-none" style="border:1px solid #e8e8e8;background:#fafafa;color:#1c1c1c;"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full py-4 text-sm font-bold flex items-center justify-center gap-2">
+            Send Message
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="text-xs text-center" style="color:#aaa;">We typically respond within 24 business hours.</p>
+        </form>
+        <div id="fsuccess" class="hidden text-center py-12">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style="background:#EEF1FA;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#334EA2" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Message Sent!</h3>
+          <p class="text-sm" style="color:#666;">Thank you for reaching out. Our team will contact you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RED CTA BANNER ═══ -->
+<section style="background:#334EA2;">
+  <div class="max-w-7xl mx-auto px-6 py-14 flex flex-col md:flex-row items-center justify-between gap-8">
+    <div class="reveal">
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-2" style="letter-spacing:-.02em;">Ready to power your next project?</h2>
+      <p class="text-base text-white" style="opacity:.85;">Contact our Kigali team today — professional, certified and responsive.</p>
+    </div>
+    <div class="reveal flex gap-3 flex-shrink-0">
+      <a href="tel:+250788618335" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold bg-white hover:bg-gray-100 transition-colors" style="color:#334EA2;">
+        Call Now
+      </a>
+      <a href="#contact" class="btn-outline-white inline-flex items-center gap-2 px-6 py-3 text-sm font-bold">
+        Get a Quote
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ PRODUCT MODAL ═══ -->
+<div id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+  <div id="modal-box">
+
+    <!-- Close -->
+    <button id="modal-close" aria-label="Close">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2.5">
+        <path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <!-- Image -->
+    <div style="background:#f4f4f4;height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+      <img id="modal-img" src="" alt="" style="max-width:100%;max-height:100%;object-fit:contain;padding:1.75rem;transition:opacity .2s;"/>
+    </div>
+
+    <!-- Body -->
+    <div style="padding:1.5rem 1.5rem 2rem;">
+      <p id="modal-cat" style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:#334EA2;margin-bottom:.5rem;"></p>
+      <h3 id="modal-name" style="font-size:1.2rem;font-weight:800;color:#1c1c1c;line-height:1.3;margin-bottom:.75rem;"></h3>
+      <div style="height:1px;background:#e8e8e8;margin-bottom:1rem;"></div>
+      <p style="font-size:.85rem;color:#666;line-height:1.75;margin-bottom:1.5rem;">
+        Contact us for pricing, availability and full technical specifications.
+        Our engineering team in Kigali, Rwanda will respond within 24 hours.
+      </p>
+
+      <!-- Enquire prefills the contact form product field -->
+      <a
+        href="#contact"
+        id="modal-enquire-btn"
+        class="btn-primary inline-flex items-center gap-2 font-bold"
+        style="padding:.75rem 1.5rem;font-size:.85rem;text-decoration:none;"
+      >
+        Enquire About This Product
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer style="background:#1c1c1c;">
+  <div class="max-w-7xl mx-auto px-6 pt-16 pb-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div class="lg:col-span-2">
+        <div class="mb-5">
+          <img src="log.png" alt="Tec-Global Ltd" style="height:50px;width:auto;object-fit:contain;filter:brightness(0) invert(1);"/>
+        </div>
+        <p class="text-sm mb-5" style="color:#888;line-height:1.7;max-width:300px;">
+          Electrical automation solutions for Rwanda and East Africa — supply, installation, maintenance and upgrades powered by global partners.
+        </p>
+        <div class="text-sm space-y-1.5" style="color:#666;">
+          <div>KG 15 AVE, Isano Building, Kigali, Rwanda</div>
+          <div>P.O Box 3606, Kigali</div>
+          <a href="tel:+250788618335" class="block hover:text-white transition-colors">+250 788 618 335</a>
+          <a href="mailto:info@tec-global.rw" class="block hover:text-white transition-colors">info@tec-global.rw</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider mb-5 text-white">Services</h4>
+        <ul class="space-y-3">
+          <li><a href="#services" class="text-sm hover:text-white transition-colors" style="color:#777;">Supply</a></li>
+          <li><a href="#services" class="text-sm hover:text-white transition-colors" style="color:#777;">Installation</a></li>
+          <li><a href="#services" class="text-sm hover:text-white transition-colors" style="color:#777;">Maintenance</a></li>
+          <li><a href="#services" class="text-sm hover:text-white transition-colors" style="color:#777;">System Upgrades</a></li>
+          <li><a href="#services" class="text-sm hover:text-white transition-colors" style="color:#777;">Solar Energy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider mb-5 text-white">Products</h4>
+        <ul class="space-y-3">
+          <li><a href="#products" class="text-sm hover:text-white transition-colors" style="color:#777;">Medium Voltage</a></li>
+          <li><a href="#products" class="text-sm hover:text-white transition-colors" style="color:#777;">Low Voltage</a></li>
+          <li><a href="#products" class="text-sm hover:text-white transition-colors" style="color:#777;">Instruments / Meters</a></li>
+          <li><a href="#products" class="text-sm hover:text-white transition-colors" style="color:#777;">MCCB &amp; MCB</a></li>
+          <li><a href="#products" class="text-sm hover:text-white transition-colors" style="color:#777;">Variable Speed Drives</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8" style="border-top:1px solid #333;">
+      <p class="text-xs" style="color:#555;">© 2026 Tec-Global Ltd. All rights reserved. Kigali, Rwanda.</p>
+      <div class="flex gap-6">
+        <a href="privacy-policy.html" class="text-xs hover:text-white transition-colors" style="color:#555;">Privacy Policy</a>
+        <a href="#" class="text-xs hover:text-white transition-colors" style="color:#555;">Terms of Service</a>
+        <a href="#" class="text-xs hover:text-white transition-colors" style="color:#555;">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const EJS_PUBLIC_KEY  = 'VC4RgW42eRUke6wh4';
+  const EJS_SERVICE_ID  = 'service_v1l88rl';
+  const EJS_TEMPLATE_ID = 'template_gd9caza';
+
+  (function initEmailJS() {
+    if (typeof emailjs !== 'undefined') {
+      emailjs.init({ publicKey: EJS_PUBLIC_KEY });
+    }
+  })();
+
+  // ── Nav shadow on scroll ─────────────────────────────────────────
+  window.addEventListener('scroll', () => {
+    document.getElementById('main-nav').style.boxShadow =
+      window.scrollY > 30 ? '0 2px 20px rgba(0,0,0,.08)' : 'none';
+  });
+
+  // ── Mobile menu ──────────────────────────────────────────────────
+  const mobBtn = document.getElementById('mob-btn');
+  const mobMenu = document.getElementById('mob-menu');
+  mobBtn.addEventListener('click', () => mobMenu.classList.toggle('hidden'));
+  mobMenu.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => mobMenu.classList.add('hidden'))
+  );
+
+  // ── Smooth scroll (skip modal anchor clicks) ─────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (href === '#') return;
+      const t = document.querySelector(href);
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
+    });
+  });
+
+  // ── GSAP hero entrance ───────────────────────────────────────────
+  if (typeof gsap !== 'undefined') {
+    gsap.set(['#hero-label','#hero-title','#hero-desc','#hero-ctas'], { opacity:0, y:28 });
+    const tl = gsap.timeline({ defaults:{ ease:'power3.out' } });
+    tl.to('#hero-label', { opacity:1, y:0, duration:0.7, delay:0.4 })
+      .to('#hero-title',  { opacity:1, y:0, duration:0.9 }, '-=0.4')
+      .to('#hero-desc',   { opacity:1, y:0, duration:0.7 }, '-=0.5')
+      .to('#hero-ctas',   { opacity:1, y:0, duration:0.6 }, '-=0.4');
+  }
+
+  // ── Scroll reveal ────────────────────────────────────────────────
+  const obs = new IntersectionObserver((entries) => {
+    let delay = 0;
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('active'), delay);
+        delay += 75;
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold:0.08, rootMargin:'0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // ── Animated stat counters ───────────────────────────────────────
+  function animateCounter(el) {
+    if (el.dataset.animated === 'true') return;
+    el.dataset.animated = 'true';
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const startTime = performance.now();
+    const easeOut = t => 1 - Math.pow(1 - t, 4);
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      el.textContent = Math.round(easeOut(progress) * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  const statObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        statObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.4 });
+  document.querySelectorAll('.stat-counter').forEach(el => statObs.observe(el));
+
+  // ── Product Modal ────────────────────────────────────────────────
+  const modal     = document.getElementById('product-modal');
+  const modalImg  = document.getElementById('modal-img');
+  const modalName = document.getElementById('modal-name');
+  const modalCat  = document.getElementById('modal-cat');
+
+  function openProductModal(name, category, imgSrc) {
+    modalName.textContent = name;
+    modalCat.textContent  = category;
+    modalImg.style.opacity = '0';
+    modalImg.src = imgSrc;
+    modalImg.alt = name;
+    modalImg.onload = () => { modalImg.style.opacity = '1'; };
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProductModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Attach click to every product card
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => {
+      const img  = card.querySelector('img');
+      const name = card.querySelector('h4')?.textContent?.trim() || '';
+      const cat  = card.querySelector('p.text-xs.font-semibold')?.textContent?.trim()
+                || card.querySelector('p[style*="E20025"]')?.textContent?.trim()
+                || '';
+      openProductModal(name, cat, img?.src || '');
+    });
+  });
+
+  // Close on X button
+  document.getElementById('modal-close').addEventListener('click', closeProductModal);
+  // Close on backdrop click
+  modal.addEventListener('click', e => { if (e.target === modal) closeProductModal(); });
+  // Close on Escape key
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProductModal(); });
+  // Enquire button closes modal before scrolling
+  document.getElementById('modal-enquire-btn').addEventListener('click', closeProductModal);
+
+  // ── Contact form — EmailJS ───────────────────────────────────────
+  const cform    = document.getElementById('cform');
+  const fsuccess = document.getElementById('fsuccess');
+  const submitBtn = cform.querySelector('button[type="submit"]');
+
+  cform.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    // Swap button state
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `
+      <svg class="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+      </svg>
+      Sending…`;
+
+    try {
+      if (typeof emailjs === 'undefined') throw new Error('EmailJS not loaded');
+
+      await emailjs.sendForm(EJS_SERVICE_ID, EJS_TEMPLATE_ID, cform);
+
+      // Success
+      cform.style.display = 'none';
+      fsuccess.classList.remove('hidden');
+
+    } catch (err) {
+      console.error('EmailJS error:', err);
+
+      // Restore button
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `Send Message <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+
+      // Show inline error
+      let errDiv = document.getElementById('form-error');
+      if (!errDiv) {
+        errDiv = document.createElement('div');
+        errDiv.id = 'form-error';
+        errDiv.style.cssText = 'margin-top:.75rem;padding:.75rem 1rem;font-size:.8rem;color:#b91c1c;background:#fff5f5;border:1px solid #fecaca;border-radius:2px;';
+        cform.appendChild(errDiv);
+      }
+      errDiv.textContent = EJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY'
+        ? '⚠ EmailJS not configured yet. See setup instructions in the HTML comments.'
+        : '⚠ Failed to send. Please try again or email info@tec-global.rw directly.';
+    }
+  });
+</script>
+</body>
+</html>
