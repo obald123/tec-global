@@ -58,5 +58,13 @@ The quote form continues to use the site's existing EmailJS service. It does not
 - Use cPanel's Apache/PHP hosting to serve the production website; `php artisan serve` is for local development only.
 - Serve the project over HTTPS and keep the CMS admin URL restricted to authorized users.
 - Back up the database and `uploads/` directory.
-- Bootstrap CSS/JS and the hero video are loaded from external/CDN sources; retain network access or vendor those assets locally before deploying to a restricted network.
+- Bootstrap CSS/JS are loaded from external/CDN sources; retain network access or vendor those assets locally before deploying to a restricted network. Hero slideshow images are bundled under `assets/images/hero/`.
 - The original static pages are retained in `legacy/` as the one-time content import source and are blocked from direct access by the provided Apache rules.
+
+## Hero image credits
+
+The hero images are recompressed as WebP for the site. Changes are indicated here:
+
+- `automation-control-panel.webp`: “Control panel displays settings and data for industrial equipment” by Shixart1985, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [source](https://commons.wikimedia.org/wiki/File:Control_panel_displays_settings_and_data_for_industrial_equipment.jpg).
+- `high-voltage-switchyard.webp`: “Switchyard of electric substation 750kV” by Novoklimov, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://commons.wikimedia.org/wiki/File:Switchyard_of_electric_substation_750kV.png).
+- `power-transmission-sunset.webp`: “Sunset with Power Lines” by Eric Sonstroem, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [source](https://commons.wikimedia.org/wiki/File:Sunset_with_Power_Lines_(26993470630).jpg).

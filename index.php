@@ -15,9 +15,11 @@ require __DIR__ . '/includes/site_header.php';
 ?>
 <main>
   <section class="hero">
-    <video class="hero-video" autoplay loop muted playsinline aria-hidden="true">
-      <source src="Sunrise_over_Kigali_industrial_e%E2%80%A6_202605291612.mp4" type="video/mp4">
-    </video>
+    <div class="hero-slideshow" aria-hidden="true">
+      <img class="hero-slide is-active" src="assets/images/hero/automation-control-panel.webp" alt="" fetchpriority="high" decoding="async">
+      <img class="hero-slide" src="assets/images/hero/high-voltage-switchyard.webp" alt="" decoding="async">
+      <img class="hero-slide" src="assets/images/hero/power-transmission-sunset.webp" alt="" decoding="async">
+    </div>
     <div class="hero-shade"></div>
     <div class="container hero-content">
       <div class="col-xl-8">
@@ -30,6 +32,7 @@ require __DIR__ . '/includes/site_header.php';
         </div>
       </div>
     </div>
+    <button class="hero-slideshow-toggle btn btn-sm btn-outline-light" type="button" aria-pressed="false" hidden>Pause background</button>
   </section>
 
   <section id="about" class="section-pad">
@@ -158,6 +161,32 @@ require __DIR__ . '/includes/site_header.php';
     </div>
   </section>
 </main>
+<script>
+  (() => {
+    const slideshow = document.querySelector('.hero-slideshow');
+    const toggle = document.querySelector('.hero-slideshow-toggle');
+    if (!slideshow || !toggle) return;
+
+    const slides = [...slideshow.querySelectorAll('.hero-slide')];
+    if (slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let activeIndex = 0;
+    let isPaused = false;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      isPaused = !isPaused;
+      toggle.setAttribute('aria-pressed', String(isPaused));
+      toggle.textContent = isPaused ? 'Resume background' : 'Pause background';
+    });
+
+    window.setInterval(() => {
+      if (isPaused || document.hidden) return;
+      slides[activeIndex].classList.remove('is-active');
+      activeIndex = (activeIndex + 1) % slides.length;
+      slides[activeIndex].classList.add('is-active');
+    }, 7000);
+  })();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
   const quoteForm = document.getElementById('quote-form');
