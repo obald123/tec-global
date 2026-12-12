@@ -1,6 +1,7 @@
 <?php
 $pageTitle = $pageTitle ?? 'Tec-Global Ltd';
 $companyName = setting($pdo, 'company_name', 'Tec-Global Ltd');
+$siteCssVersion = filemtime(__DIR__ . '/../assets/css/site.css') ?: '1';
 ?>
 <!doctype html>
 <html lang="en">
@@ -11,7 +12,7 @@ $companyName = setting($pdo, 'company_name', 'Tec-Global Ltd');
   <title><?= e($pageTitle) ?> | <?= e($companyName) ?></title>
   <link rel="icon" type="image/png" href="log.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/css/site.css" rel="stylesheet">
+  <link href="assets/css/site.css?v=<?= e($siteCssVersion) ?>" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top shadow-sm">
