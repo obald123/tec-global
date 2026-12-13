@@ -59,6 +59,8 @@ The quote form continues to use the site's existing EmailJS service. It does not
 - Serve the project over HTTPS and keep the CMS admin URL restricted to authorized users.
 - Back up the database and `uploads/` directory.
 - Bootstrap CSS/JS are loaded from external/CDN sources; retain network access or vendor those assets locally before deploying to a restricted network. Hero slideshow images are bundled under `assets/images/hero/`.
+- The homepage hero slideshow advances every seven seconds and remains static when a visitor has enabled reduced motion.
+- The homepage map is centered on Kigali city centre for orientation, not an exact office-location pin; it opens Google Maps for navigation.
 - The original static pages are retained in `legacy/` as the one-time content import source and are blocked from direct access by the provided Apache rules.
 
 ## Hero image credits

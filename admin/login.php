@@ -46,13 +46,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $databaseReady) {
   <link href="../assets/css/site.css" rel="stylesheet">
 </head>
 <body class="cms-body">
-  <main class="container py-5">
+  <main class="container py-5 cms-login-shell">
     <div class="row justify-content-center">
       <div class="col-sm-10 col-md-7 col-lg-5">
-        <div class="card border-0 shadow-sm">
+        <div class="card border-0 shadow-sm cms-login-card">
           <div class="card-body p-4 p-md-5">
-            <a href="../index.php"><img src="../log.png" alt="Tec-Global Ltd" class="site-logo mb-4"></a>
-            <h1 class="h3 mb-4">CMS sign in</h1>
+            <a class="cms-login-brand" href="../index.php"><img src="../log.png" alt="Tec-Global Ltd"></a>
+            <p class="admin-eyebrow mt-4 mb-2">Secure administration</p>
+            <h1 class="h3 fw-bold mb-2">Welcome back</h1>
+            <p class="text-secondary mb-4">Sign in to manage the Tec-Global catalogue and site content.</p>
             <?php if ($message !== ''): ?>
               <div class="alert alert-<?= $databaseReady ? 'danger' : 'warning' ?>" role="alert"><?= e($message) ?></div>
             <?php endif; ?>

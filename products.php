@@ -10,12 +10,16 @@ $products = $pdo->query(
 )->fetchAll();
 require __DIR__ . '/includes/site_header.php';
 ?>
-<main class="container py-5">
-  <div class="p-4 p-md-5 rounded-3 text-white mb-4" style="background:linear-gradient(120deg,#202e3f,#334ea2)">
-    <p class="text-uppercase fw-bold small text-white-50 mb-2">Tec-Global Ltd product catalogue</p>
-    <h1 class="display-5 fw-bold">Electrical Products</h1>
-    <p class="lead mb-0">Equipment sourced and supplied for projects across Rwanda.</p>
-  </div>
+<main>
+  <section class="products-hero">
+    <div class="container products-hero-content scroll-reveal">
+      <p class="text-uppercase fw-bold small text-white-50 mb-3">Tec-Global Ltd product catalogue</p>
+      <h1 class="display-2 fw-bold mb-4">Electrical Products</h1>
+      <p class="lead mb-4">Equipment sourced and supplied for projects across Rwanda.</p>
+      <a class="btn btn-brand btn-lg" href="#product-list">Browse the catalogue <span aria-hidden="true">&darr;</span></a>
+    </div>
+  </section>
+  <div class="container py-5">
   <div class="row g-3 align-items-center mb-4">
     <div class="col-lg-4"><label class="visually-hidden" for="product-search">Search products</label><input id="product-search" class="form-control" type="search" placeholder="Search products or brands"></div>
     <div class="col-lg-8"><div class="d-flex gap-2 overflow-auto py-1" role="group" aria-label="Filter products by category">
@@ -42,6 +46,7 @@ require __DIR__ . '/includes/site_header.php';
     <?php endforeach; ?>
   </div>
   <p id="no-products" class="text-center text-secondary py-5 d-none">No products match your search.</p>
+  </div>
 </main>
 <script>
   const search = document.getElementById('product-search');
